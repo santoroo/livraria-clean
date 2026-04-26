@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Livraria Mackenzie{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar-brand" href="{{ url_for('bookstore.index') }}">📚 Livraria Mackenzie</a>
+    <ul class="navbar-links">
+      <li><a href="{{ url_for('bookstore.index') }}">Início</a></li>
+      <li><a href="{{ url_for('books.list_books') }}">Livros</a></li>
+      <li><a href="{{ url_for('bookstore.info') }}">Informações</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    &copy; 2025 Livraria Mackenzie — Arquitetura Clean
+  </footer>
+</body>
+</html>

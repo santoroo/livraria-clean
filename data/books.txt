@@ -1,0 +1,11 @@
+id|title|author|category|price|available_copies|description
+1|O Senhor dos Anéis|J.R.R. Tolkien|ficção|89.90|3|A épica jornada de Frodo e seus companheiros para destruir o Um Anel e salvar a Terra-Média.
+2|Clean Code|Robert C. Martin|técnico|79.90|2|Guia essencial para escrever código limpo legível e de fácil manutenção.
+3|O Pequeno Príncipe|Antoine de Saint-Exupéry|infantil|34.90|5|Uma história encantadora sobre amizade amor e os mistérios da vida vista pelos olhos de uma criança.
+4|1984|George Orwell|ficção|44.90|4|Uma distopia sombria onde o Grande Irmão controla todos os aspectos da vida humana.
+5|Design Patterns|Gang of Four|técnico|99.90|1|Os 23 padrões de projeto clássicos para desenvolvimento orientado a objetos.
+6|A Menina que Roubava Livros|Markus Zusak|ficção|54.90|2|Ambientada na Alemanha nazista narrada pela Morte a história de Liesel e seu amor pelos livros.
+7|Python Fluente|Luciano Ramalho|técnico|129.90|3|O guia definitivo para escrever Python idiomático e eficiente.
+8|Diário de um Banana|Jeff Kinney|infantil|29.90|6|As aventuras hilariantes de Greg Heffley no ensino médio contadas em quadrinhos e texto.
+9|Admirável Mundo Novo|Aldous Huxley|ficção|49.90|0|Uma sociedade futura onde felicidade e estabilidade são garantidas pelo controle total da biologia humana.
+10|O Mundo de Sofia|Jostein Gaarder|infantil|59.90|2|Uma introdução à história da filosofia ocidental através de uma aventura misteriosa.

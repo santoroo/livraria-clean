@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Acervo — Livraria Mackenzie{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h1>
+    {% if query %}Resultados para "{{ query }}"{% else %}Acervo completo{% endif %}
+  </h1>
+
+  <div class="category-filter">
+    <a class="filter-btn {% if not selected_category %}active{% endif %}"
+       href="{{ url_for('books.list_books') }}">Todos</a>
+    {% for cat in categories %}
+    <a class="filter-btn {% if selected_category == cat %}active{% endif %}"
+       href="{{ url_for('books.list_books', category=cat) }}">{{ cat|capitalize }}</a>
+    {% endfor %}
+  </div>
+
+  {% if books %}
+  <div class="book-grid">
+    {% for book in books %}
+    <a class="book-card" href="{{ url_for('books.detail', book_id=book.id) }}">
+      <div class="book-card-body">
+        <span class="badge badge-{{ book.category }}">{{ book.category }}</span>
+        <h3>{{ book.title }}</h3>
+        <p class="author">{{ book.author }}</p>
+        <p class="price">R$ {{ '%.2f'|format(book.price) }}</p>
+        <p class="availability {% if book.available_copies > 0 %}available{% else %}unavailable{% endif %}">
+          {% if book.available_copies > 0 %}✔ Disponível{% else %}✘ Indisponível{% endif %}
+        </p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">Nenhum livro encontrado.</p>
+  {% endif %}
+</section>
+{% endblock %}

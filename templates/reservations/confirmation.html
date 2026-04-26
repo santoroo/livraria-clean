@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}
+  {% if reservation.status == 'cancelada' %}Reserva cancelada{% else %}Reserva confirmada{% endif %} — Livraria Mackenzie
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="confirmation-card">
+    <div class="confirmation-icon {% if reservation.status == 'cancelada' %}cancelled{% endif %}">
+      {% if reservation.status == 'cancelada' %}❌{% else %}✅{% endif %}
+    </div>
+    <h1>{% if reservation.status == 'cancelada' %}Reserva cancelada{% else %}Reserva confirmada!{% endif %}</h1>
+
+    <div class="reservation-code">
+      <span class="code-label">Código da reserva</span>
+      <span class="code-value">{{ reservation.id }}</span>
+    </div>
+
+    <div class="reservation-details">
+      <ul class="reservation-info">
+        <li><strong>Livro:</strong> {{ reservation.book_title }}</li>
+        <li><strong>Cliente:</strong> {{ reservation.customer_name }}</li>
+        <li><strong>E-mail:</strong> {{ reservation.customer_email }}</li>
+        <li><strong>Data:</strong> {{ reservation.reserved_at }}</li>
+        <li><strong>Status:</strong> <span class="status-badge {{ reservation.status }}">{{ reservation.status }}</span></li>
+      </ul>
+    </div>
+
+    {% if reservation.status == 'ativa' %}
+    <p class="confirmation-note">Apresente seu e-mail na loja em até 48 horas.</p>
+    <form action="{{ url_for('reservations.cancel', res_id=reservation.id) }}" method="post" style="display:inline">
+      <button type="submit" class="btn btn-danger">Cancelar reserva</button>
+    </form>
+    {% endif %}
+    <a class="btn" href="{{ url_for('books.list_books') }}" style="margin-top:.5rem">Ver acervo</a>
+  </div>
+</section>
+{% endblock %}

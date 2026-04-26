@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Reservar — {{ book.title }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <a class="back-link" href="{{ url_for('books.detail', book_id=book.id) }}">← Voltar ao livro</a>
+  <div class="form-card">
+    <h1>Reservar livro</h1>
+    <p class="form-subtitle">{{ book.title }} — <em>{{ book.author }}</em></p>
+    <form action="{{ url_for('reservations.create') }}" method="post">
+      <input type="hidden" name="book_id" value="{{ book.id }}">
+      <div class="form-group">
+        <label for="name">Seu nome</label>
+        <input type="text" id="name" name="name" required placeholder="Nome completo">
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required placeholder="seu@email.com">
+      </div>
+      <p class="form-note">A reserva é válida por 48 horas. Retire o livro na loja com seu e-mail.</p>
+      <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

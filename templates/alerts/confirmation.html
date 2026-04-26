@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Aviso cadastrado — Livraria Mackenzie{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="confirmation-card">
+    <div class="confirmation-icon">🔔</div>
+    <h1>Aviso cadastrado!</h1>
+
+    <div class="reservation-code">
+      <span class="code-label">Código do aviso</span>
+      <span class="code-value">{{ alert.id }}</span>
+    </div>
+
+    <div class="reservation-details">
+      <ul class="reservation-info">
+        <li><strong>Livro:</strong> {{ alert.book_title }}</li>
+        <li><strong>E-mail:</strong> {{ alert.email }}</li>
+        <li><strong>Cadastrado em:</strong> {{ alert.registered_at }}</li>
+      </ul>
+    </div>
+
+    <p class="confirmation-note">
+      Você receberá um aviso em <strong>{{ alert.email }}</strong> assim que o livro voltar ao estoque.
+    </p>
+    <a class="btn" href="{{ url_for('books.list_books') }}">Ver acervo</a>
+    <a class="btn btn-primary" href="{{ url_for('bookstore.index') }}" style="margin-left:.5rem">Início</a>
+  </div>
+</section>
+{% endblock %}

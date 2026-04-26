@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Informações — Livraria Mackenzie{% endblock %}
+
+{% block content %}
+<section class="section">
+  <h1>{{ bookstore.name }}</h1>
+  <p class="about-text">{{ bookstore.about }}</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h2>📍 Endereço</h2>
+      <p>{{ bookstore.address }}</p>
+    </div>
+    <div class="info-card">
+      <h2>📞 Telefone</h2>
+      <p>{{ bookstore.phone }}</p>
+    </div>
+    <div class="info-card">
+      <h2>🕐 Horários</h2>
+      <ul>
+        {% for day, hours in bookstore.hours.items() %}
+        <li><strong>{{ day }}:</strong> {{ hours }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe src="{{ bookstore.map_src }}" allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+{% endblock %}
